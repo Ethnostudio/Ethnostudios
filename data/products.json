@@ -1,0 +1,104 @@
+[
+  {
+    "id": "trn-01",
+    "slug": "training-onyx",
+    "name": "Training Onyx",
+    "category": "Training",
+    "price": 79,
+    "currency": "EUR",
+    "description": "Training technique coupe droite, taille élastique, poches zippées. Tissu doux, structuré, pensé pour durer.",
+    "colors": ["Noir"],
+    "sizes": [
+      { "size": "S", "stock": 6 },
+      { "size": "M", "stock": 9 },
+      { "size": "L", "stock": 7 },
+      { "size": "XL", "stock": 4 }
+    ],
+    "active": true
+  },
+  {
+    "id": "trn-02",
+    "slug": "training-acajou",
+    "name": "Training Acajou",
+    "category": "Training",
+    "price": 79,
+    "currency": "EUR",
+    "description": "Même coupe que l'Onyx, teinte acajou profonde. Bandes tissées sur le mollet.",
+    "colors": ["Acajou"],
+    "sizes": [
+      { "size": "S", "stock": 5 },
+      { "size": "M", "stock": 8 },
+      { "size": "L", "stock": 6 },
+      { "size": "XL", "stock": 3 }
+    ],
+    "active": true
+  },
+  {
+    "id": "trn-03",
+    "slug": "training-argile",
+    "name": "Training Argile",
+    "category": "Training",
+    "price": 85,
+    "currency": "EUR",
+    "description": "Version épaisse, doublure intérieure brossée. Ton argile mat.",
+    "colors": ["Argile"],
+    "sizes": [
+      { "size": "S", "stock": 4 },
+      { "size": "M", "stock": 6 },
+      { "size": "L", "stock": 5 },
+      { "size": "XL", "stock": 2 }
+    ],
+    "active": true
+  },
+  {
+    "id": "hd-01",
+    "slug": "hoodie-zip-ebene",
+    "name": "Hoodie Zip Ébène",
+    "category": "Hoodie",
+    "price": 95,
+    "currency": "EUR",
+    "description": "Hoodie zippé intégral, capuche doublée, finitions métal mates. Coupe oversize légère.",
+    "colors": ["Ébène"],
+    "sizes": [
+      { "size": "S", "stock": 5 },
+      { "size": "M", "stock": 9 },
+      { "size": "L", "stock": 8 },
+      { "size": "XL", "stock": 4 }
+    ],
+    "active": true
+  },
+  {
+    "id": "hd-02",
+    "slug": "hoodie-zip-or-mat",
+    "name": "Hoodie Zip Or Mat",
+    "category": "Hoodie",
+    "price": 99,
+    "currency": "EUR",
+    "description": "Même base que l'Ébène, fil doré discret sur la fermeture et le cordon.",
+    "colors": ["Noir / Or mat"],
+    "sizes": [
+      { "size": "S", "stock": 3 },
+      { "size": "M", "stock": 6 },
+      { "size": "L", "stock": 5 },
+      { "size": "XL", "stock": 2 }
+    ],
+    "active": true
+  },
+  {
+    "id": "hd-03",
+    "slug": "hoodie-zip-terre",
+    "name": "Hoodie Zip Terre",
+    "category": "Hoodie",
+    "price": 95,
+    "currency": "EUR",
+    "description": "Teinte terre brûlée, poche kangourou zippée, intérieur molletonné épais.",
+    "colors": ["Terre brûlée"],
+    "sizes": [
+      { "size": "S", "stock": 4 },
+      { "size": "M", "stock": 7 },
+      { "size": "L", "stock": 6 },
+      { "size": "XL", "stock": 3 }
+    ],
+    "active": true
+  }
+]

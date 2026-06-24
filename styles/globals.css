@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: #0E0D0C;
+  color: #EDEAE4;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+::selection {
+  background: #FF9000;
+  color: #0E0D0C;
+}
+
+a {
+  color: inherit;
+}
+
+.placeholder-art {
+  background:
+    repeating-linear-gradient(135deg, #1B1815 0px, #1B1815 2px, #171513 2px, #171513 14px);
+  position: relative;
+}
+
+.placeholder-art::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #FF9000;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #FF9000;
+  outline-offset: 3px;
+}
