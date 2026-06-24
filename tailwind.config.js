@@ -4,19 +4,23 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: "#0E0D0C",
-        ink2: "#171513",
-        bone: "#EDEAE4",
-        bone2: "#A7A199",
+        ink: "#0B0B0C",
+        surface: "#141413",
+        bone: "#F4F1EC",
+        mute: "#9C958A",
         gold: "#FF9000",
-        line: "#2A2723"
+        gold2: "#FFB35C",
+        line: "#262421"
       },
       fontFamily: {
-        display: ["'Space Grotesk'", "sans-serif"],
+        display: ["'Unbounded'", "sans-serif"],
         body: ["'Inter'", "sans-serif"]
       },
       letterSpacing: {
-        widest2: "0.25em"
+        widest2: "0.22em"
+      },
+      borderRadius: {
+        xl2: "1.25rem"
       }
     }
   },

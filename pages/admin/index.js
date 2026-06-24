@@ -116,7 +116,7 @@ export default function Admin() {
             placeholder="Mot de passe admin"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-ink2 border border-line rounded-sm px-4 py-3 text-sm focus-ring"
+            className="w-full bg-surface border border-line rounded-sm px-4 py-3 text-sm focus-ring"
           />
           {error && <p className="text-red-400 text-sm">{error}</p>}
           <button
@@ -149,32 +149,32 @@ export default function Admin() {
           <div key={p.id} className="border border-line rounded-sm p-6">
             <div className="grid md:grid-cols-4 gap-4 mb-4">
               <div>
-                <label className="text-xs text-bone2 uppercase tracking-widest2">Nom</label>
+                <label className="text-xs text-mute uppercase tracking-widest2">Nom</label>
                 <input
                   value={p.name}
                   onChange={(e) => updateField(p.id, "name", e.target.value)}
-                  className="w-full bg-ink2 border border-line rounded-sm px-3 py-2 text-sm mt-1 focus-ring"
+                  className="w-full bg-surface border border-line rounded-sm px-3 py-2 text-sm mt-1 focus-ring"
                 />
               </div>
               <div>
-                <label className="text-xs text-bone2 uppercase tracking-widest2">Slug (URL)</label>
+                <label className="text-xs text-mute uppercase tracking-widest2">Slug (URL)</label>
                 <input
                   value={p.slug}
                   onChange={(e) => updateField(p.id, "slug", e.target.value)}
-                  className="w-full bg-ink2 border border-line rounded-sm px-3 py-2 text-sm mt-1 focus-ring"
+                  className="w-full bg-surface border border-line rounded-sm px-3 py-2 text-sm mt-1 focus-ring"
                 />
               </div>
               <div>
-                <label className="text-xs text-bone2 uppercase tracking-widest2">Prix (€)</label>
+                <label className="text-xs text-mute uppercase tracking-widest2">Prix (€)</label>
                 <input
                   type="number"
                   value={p.price}
                   onChange={(e) => updateField(p.id, "price", parseFloat(e.target.value) || 0)}
-                  className="w-full bg-ink2 border border-line rounded-sm px-3 py-2 text-sm mt-1 focus-ring"
+                  className="w-full bg-surface border border-line rounded-sm px-3 py-2 text-sm mt-1 focus-ring"
                 />
               </div>
               <div className="flex items-end gap-2">
-                <label className="text-xs text-bone2 uppercase tracking-widest2 flex items-center gap-2">
+                <label className="text-xs text-mute uppercase tracking-widest2 flex items-center gap-2">
                   <input
                     type="checkbox"
                     checked={p.active}
@@ -185,26 +185,26 @@ export default function Admin() {
               </div>
             </div>
 
-            <label className="text-xs text-bone2 uppercase tracking-widest2">Description</label>
+            <label className="text-xs text-mute uppercase tracking-widest2">Description</label>
             <textarea
               value={p.description}
               onChange={(e) => updateField(p.id, "description", e.target.value)}
-              className="w-full bg-ink2 border border-line rounded-sm px-3 py-2 text-sm mt-1 mb-4 focus-ring"
+              className="w-full bg-surface border border-line rounded-sm px-3 py-2 text-sm mt-1 mb-4 focus-ring"
               rows={2}
             />
 
-            <label className="text-xs text-bone2 uppercase tracking-widest2 block mb-2">
+            <label className="text-xs text-mute uppercase tracking-widest2 block mb-2">
               Stock par taille
             </label>
             <div className="flex gap-4">
               {p.sizes.map((s) => (
                 <div key={s.size}>
-                  <p className="text-xs text-bone2 mb-1">{s.size}</p>
+                  <p className="text-xs text-mute mb-1">{s.size}</p>
                   <input
                     type="number"
                     value={s.stock}
                     onChange={(e) => updateStock(p.id, s.size, e.target.value)}
-                    className="w-16 bg-ink2 border border-line rounded-sm px-2 py-2 text-sm text-center focus-ring"
+                    className="w-16 bg-surface border border-line rounded-sm px-2 py-2 text-sm text-center focus-ring"
                   />
                 </div>
               ))}

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -9,8 +9,8 @@
 }
 
 html, body {
-  background-color: #0E0D0C;
-  color: #EDEAE4;
+  background-color: #0B0B0C;
+  color: #F4F1EC;
 }
 
 body {
@@ -19,7 +19,7 @@ body {
 
 ::selection {
   background: #FF9000;
-  color: #0E0D0C;
+  color: #0B0B0C;
 }
 
 a {
@@ -28,17 +28,18 @@ a {
 
 .placeholder-art {
   background:
-    repeating-linear-gradient(135deg, #1B1815 0px, #1B1815 2px, #171513 2px, #171513 14px);
+    repeating-linear-gradient(135deg, #1A1918 0px, #1A1918 2px, #141413 2px, #141413 14px);
   position: relative;
 }
 
 .placeholder-art::after {
   content: attr(data-label);
   position: absolute;
-  bottom: 14px;
-  left: 14px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 12px;
+  bottom: 16px;
+  left: 16px;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #FF9000;
@@ -47,4 +48,13 @@ a {
 .focus-ring:focus-visible {
   outline: 2px solid #FF9000;
   outline-offset: 3px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 22s linear infinite;
 }

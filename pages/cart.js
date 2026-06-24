@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
-import { getCart, updateQty, clearCart } from "../lib/cart";
+import { getCart, updateQty } from "../lib/cart";
+import { useLanguage } from "../lib/i18n";
 
 export default function CartPage() {
   const [cart, setCart] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const router = useRouter();
+  const { t } = useLanguage();
 
   useEffect(() => {
     setCart(getCart());
@@ -38,12 +40,12 @@ export default function CartPage() {
   if (cart.length === 0) {
     return (
       <div className="max-w-2xl mx-auto px-6 py-24 text-center">
-        <p className="text-bone2">Ton panier est vide.</p>
+        <p className="text-mute">{t("cart_empty")}</p>
         <button
           onClick={() => router.push("/")}
-          className="mt-6 px-6 py-3 border border-line rounded-sm text-sm uppercase tracking-widest2 hover:border-gold focus-ring"
+          className="mt-6 px-6 py-3 border border-line rounded-full text-xs uppercase tracking-widest2 hover:border-gold focus-ring"
         >
-          Voir la collection
+          {t("see_collection")}
         </button>
       </div>
     );
@@ -51,16 +53,16 @@ export default function CartPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-6 py-14">
-      <h1 className="font-display text-2xl uppercase tracking-tight mb-8">
-        Panier
+      <h1 className="font-display text-xl uppercase tracking-tight mb-8">
+        {t("cart_title")}
       </h1>
 
       <div className="divide-y divide-line">
         {cart.map((item) => (
           <div key={`${item.slug}-${item.size}`} className="py-5 flex items-center justify-between">
             <div>
-              <p className="font-display text-sm uppercase">{item.name}</p>
-              <p className="text-xs text-bone2 mt-1">Taille {item.size}</p>
+              <p className="font-display text-[13px] uppercase">{item.name}</p>
+              <p className="text-xs text-mute mt-1">{t("size_label")} {item.size}</p>
             </div>
             <div className="flex items-center gap-4">
               <input
@@ -68,7 +70,7 @@ export default function CartPage() {
                 min="0"
                 value={item.qty}
                 onChange={(e) => updateQty(item.slug, item.size, parseInt(e.target.value) || 0)}
-                className="w-14 bg-ink2 border border-line rounded-sm text-center py-1 text-sm focus-ring"
+                className="w-14 bg-surface border border-line rounded-xl2 text-center py-1 text-sm focus-ring"
               />
               <span className="text-gold text-sm w-16 text-right">
                 {item.price * item.qty}€
@@ -79,7 +81,7 @@ export default function CartPage() {
       </div>
 
       <div className="flex items-baseline justify-between mt-8 pt-5 border-t border-line">
-        <span className="text-sm uppercase tracking-widest2 text-bone2">Total</span>
+        <span className="text-sm uppercase tracking-widest2 text-mute">{t("total")}</span>
         <span className="font-display text-xl text-gold">{total}€</span>
       </div>
 
@@ -88,9 +90,9 @@ export default function CartPage() {
       <button
         onClick={handleCheckout}
         disabled={loading}
-        className="mt-8 w-full py-4 bg-bone text-ink font-display text-sm uppercase tracking-widest2 rounded-sm hover:bg-gold transition-colors disabled:opacity-50 focus-ring"
+        className="mt-8 w-full py-4 bg-bone text-ink font-display text-xs uppercase tracking-widest2 rounded-full hover:bg-gold transition-colors disabled:opacity-50 focus-ring"
       >
-        {loading ? "Redirection vers le paiement…" : "Payer maintenant"}
+        {loading ? t("redirecting") : t("pay_now")}
       </button>
     </div>
   );

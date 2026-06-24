@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { readProducts } from "../lib/products";
+import { useLanguage } from "../lib/i18n";
+import Marquee from "../components/Marquee";
 
 export async function getServerSideProps() {
   const products = readProducts().filter((p) => p.active);
@@ -8,34 +10,50 @@ export async function getServerSideProps() {
 }
 
 export default function Home({ products }) {
+  const { t } = useLanguage();
+
   return (
     <div>
-      {/* Hero — signature : logo en grand, filet traversant */}
-      <section className="max-w-6xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28">
-        <div className="relative w-full max-w-2xl">
+      {/* Hero asymétrique */}
+      <section className="max-w-6xl mx-auto px-6 pt-16 pb-14 md:pt-20 md:pb-16 grid md:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
+        <div>
+          <p className="text-[11px] uppercase tracking-widest2 text-gold mb-5">
+            {t("hero_eyebrow")}
+          </p>
           <Image
             src="/logo.png"
             alt="Ethno Studios"
             width={2551}
             height={2551}
             priority
-            className="w-full h-auto"
+            className="w-full max-w-md h-auto -ml-1"
           />
-          <div className="absolute left-0 right-0 top-1/2 h-px bg-gold/70 -z-10" />
+          <p className="mt-6 max-w-sm text-mute text-sm md:text-base leading-relaxed">
+            {t("hero_tagline")}
+          </p>
+          <a
+            href="#collection"
+            className="inline-block mt-8 px-7 py-3 bg-bone text-ink font-display text-xs uppercase tracking-widest2 rounded-full hover:bg-gold transition-colors focus-ring"
+          >
+            {t("hero_cta")}
+          </a>
         </div>
-        <p className="mt-8 max-w-md text-bone2 text-sm md:text-base leading-relaxed">
-          Training et hoodies zippés, pensés à Bruxelles. Coupes nettes, matières
-          denses, détails qui durent plus longtemps qu'une saison.
-        </p>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div className="placeholder-art aspect-[3/4] rounded-xl2 border border-line" data-label="Training" />
+          <div className="placeholder-art aspect-[3/4] rounded-xl2 border border-line mt-8" data-label="Hoodie" />
+        </div>
       </section>
 
+      <Marquee />
+
       {/* Catalogue */}
-      <section className="max-w-6xl mx-auto px-6 pb-24">
-        <div className="flex items-baseline justify-between mb-8 border-b border-line pb-4">
-          <h2 className="font-display uppercase tracking-widest2 text-sm text-bone2">
-            Collection
+      <section id="collection" className="max-w-6xl mx-auto px-6 py-20">
+        <div className="flex items-baseline justify-between mb-10 border-b border-line pb-4">
+          <h2 className="font-display uppercase tracking-widest2 text-sm text-mute">
+            {t("collection_title")}
           </h2>
-          <span className="text-xs text-bone2">{products.length} pièces</span>
+          <span className="text-xs text-mute">{products.length} {t("pieces")}</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -46,16 +64,16 @@ export default function Home({ products }) {
               className="group focus-ring block"
             >
               <div
-                className="placeholder-art aspect-[4/5] mb-4 rounded-sm overflow-hidden border border-line group-hover:border-gold/60 transition-colors"
+                className="placeholder-art aspect-[4/5] mb-4 rounded-xl2 overflow-hidden border border-line group-hover:border-gold/60 transition-colors"
                 data-label={p.category}
               />
               <div className="flex items-baseline justify-between">
-                <h3 className="font-display text-sm uppercase tracking-wide">
+                <h3 className="font-display text-[13px] uppercase tracking-wide">
                   {p.name}
                 </h3>
                 <span className="text-sm text-gold">{p.price}€</span>
               </div>
-              <p className="text-xs text-bone2 mt-1">{p.colors.join(", ")}</p>
+              <p className="text-xs text-mute mt-1">{p.colors.join(", ")}</p>
             </Link>
           ))}
         </div>
